@@ -296,7 +296,7 @@ function wireRetry(): void {
 
 async function renderHome(): Promise<void> {
   if (!profile || !user) return renderProfiles();
-  const attempts = await listAttempts(user.uid, profile.id);
+  await refreshProgress();
   const groups = groupSubjectsBySource(questions);
   app.innerHTML = `${pendingBanner()}<section class="home-subjects" aria-labelledby="subjects-title">
     <div class="page-heading"><div><h1 id="subjects-title">Choose a subject</h1></div></div>
@@ -305,17 +305,15 @@ async function renderHome(): Promise<void> {
         `<option value="${escapeHtml(sourceId)}">${escapeHtml(contentSources[sourceId])}</option>`).join('')}</select></div>
       ${groups.map(({ sourceId, subjects }) => `<section class="source-group" data-source-id="${escapeHtml(sourceId)}" aria-labelledby="source-${escapeHtml(sourceId)}">
         <h2 id="source-${escapeHtml(sourceId)}">${escapeHtml(contentSources[sourceId])}</h2>
-        <div class="subject-grid">${subjects.map(({ name: subject, count }) => {
-      const subjectAttempts = attempts.filter((attempt) => attempt.subject === subject &&
-        (attempt.sourceId === sourceId || (!attempt.sourceId && subject === 'Physical Education' && sourceId === 'chatgpt')));
-      const latest = subjectAttempts[0];
+        <div class="subject-grid">${subjects.map(({ name: subject }) => {
+      const coverage = bankCoverage(questions, progress, subject, sourceId);
       return `<article class="subject-card">
         <a class="subject-card-main" href="${path('/setup/', { subject, sourceId })}">
           <strong>${escapeHtml(subject)}</strong>
           <span class="subject-card-details">
-            <span>${count} question${count === 1 ? '' : 's'}</span>
-            <span>${subjectAttempts.length} practice${subjectAttempts.length === 1 ? '' : 's'}</span>
-            <span>${latest ? new Date(latest.completedAt).toLocaleDateString('en-GB') : 'Not started'}</span>
+            <span>${coverage.total} question${coverage.total === 1 ? '' : 's'}</span>
+            <span>${coverage.taken} taken</span>
+            <span>${coverage.incorrect} wrong</span>
           </span>
           <span class="subject-card-arrow" aria-hidden="true">→</span>
         </a>
