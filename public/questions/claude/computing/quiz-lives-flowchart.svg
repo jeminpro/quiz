@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="410" viewBox="0 0 720 410" role="img">
+  <title>Quiz game algorithm</title>
+  <desc>Set lives to 3 and score to 0. Ask a question. Is the answer right? Yes: add 1 to the score and ask another question. No: take away 1 life. Are any lives left? Yes: ask another question. No: game over.</desc>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+  <rect width="720" height="410" fill="#f8fafc"/>
+  <rect x="20" y="18" width="220" height="64" rx="32" fill="#e3f1e6" stroke="#157a50" stroke-width="3"/>
+  <text x="130" y="45.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#1e293b">Set lives to 3</text>
+  <text x="130" y="69.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#1e293b">and score to 0</text>
+  <rect x="295" y="22" width="190" height="56" rx="8" fill="#ffffff" stroke="#157a50" stroke-width="3"/>
+  <text x="390" y="57.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#1e293b">Ask a question</text>
+  <polygon points="390,125 500,190 390,255 280,190" fill="#fff8e6" stroke="#157a50" stroke-width="3"/>
+  <text x="390" y="185.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#1e293b">Is the</text>
+  <text x="390" y="208.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#1e293b">answer right?</text>
+  <rect x="540" y="155" width="160" height="70" rx="8" fill="#ffffff" stroke="#157a50" stroke-width="3"/>
+  <text x="620" y="185.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#1e293b">Add 1 to</text>
+  <text x="620" y="209.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#1e293b">the score</text>
+  <rect x="70" y="155" width="160" height="70" rx="8" fill="#ffffff" stroke="#157a50" stroke-width="3"/>
+  <text x="150" y="185.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#1e293b">Take away</text>
+  <text x="150" y="209.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#1e293b">1 life</text>
+  <polygon points="150,275 255,335 150,395 45,335" fill="#fff8e6" stroke="#157a50" stroke-width="3"/>
+  <text x="150" y="330.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#1e293b">Are any</text>
+  <text x="150" y="353.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#1e293b">lives left?</text>
+  <rect x="300" y="305" width="180" height="60" rx="30" fill="#e3f1e6" stroke="#157a50" stroke-width="3"/>
+  <text x="390" y="342.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#1e293b">Game over</text>
+  <polyline points="240,50 293,50" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#head)"/>
+  <polyline points="390,78 390,122" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#head)"/>
+  <polyline points="500,190 538,190" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#head)"/>
+  <text x="519" y="174" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#9d174d">Yes</text>
+  <polyline points="620,155 620,50 487,50" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#head)"/>
+  <polyline points="280,190 232,190" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#head)"/>
+  <text x="256" y="174" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#9d174d">No</text>
+  <polyline points="150,225 150,273" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#head)"/>
+  <polyline points="255,335 298,335" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#head)"/>
+  <text x="276" y="320" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#9d174d">No</text>
+  <polyline points="45,335 22,335 22,110 335,110 335,80" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#head)"/>
+  <text x="46" y="312" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#9d174d">Yes</text>
+</svg>

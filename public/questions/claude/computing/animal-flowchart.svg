@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330" role="img">
+  <title>Animal sorting algorithm</title>
+  <desc>Does it have wings? Yes: put it with the birds. No: does it have six legs? Yes: put it with the insects. No: put it with other animals.</desc>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+  <rect width="720" height="330" fill="#f8fafc"/>
+  <polygon points="150,30 265,100 150,170 35,100" fill="#fff8e6" stroke="#157a50" stroke-width="3"/>
+  <text x="150" y="95.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#1e293b">Does it</text>
+  <text x="150" y="118.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#1e293b">have wings?</text>
+  <polygon points="430,30 545,100 430,170 315,100" fill="#fff8e6" stroke="#157a50" stroke-width="3"/>
+  <text x="430" y="95.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#1e293b">Does it have</text>
+  <text x="430" y="118.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#1e293b">six legs?</text>
+  <rect x="65" y="240" width="170" height="60" rx="8" fill="#ffffff" stroke="#157a50" stroke-width="3"/>
+  <text x="150" y="277.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#1e293b">Birds</text>
+  <rect x="345" y="240" width="170" height="60" rx="8" fill="#ffffff" stroke="#157a50" stroke-width="3"/>
+  <text x="430" y="277.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#1e293b">Insects</text>
+  <rect x="555" y="240" width="150" height="60" rx="8" fill="#ffffff" stroke="#157a50" stroke-width="3"/>
+  <text x="630" y="277.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#1e293b">Other animals</text>
+  <polyline points="265,100 313,100" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#head)"/>
+  <text x="288" y="86" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#9d174d">No</text>
+  <polyline points="150,170 150,238" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#head)"/>
+  <text x="180" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#9d174d">Yes</text>
+  <polyline points="430,170 430,238" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#head)"/>
+  <text x="460" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#9d174d">Yes</text>
+  <polyline points="545,100 630,100 630,238" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#head)"/>
+  <text x="586" y="86" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#9d174d">No</text>
+</svg>

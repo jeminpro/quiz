@@ -6,7 +6,8 @@ import {
   listProfiles, listProgress, observeUser, renameProfile, saveAttempt, signIn, signOutUser,
   toggleBookmark,
 } from './firebase';
-import { bankCoverage, eligibleQuestions, formatDuration, gradeItems, isCorrect, selectQuestions } from './quiz';
+import { bankCoverage, eligibleQuestions, formatDuration, gradeItems, isCorrect, selectQuestions, topicSummaries } from './quiz';
+import type { TopicRating, TopicSummary } from './quiz';
 import { contentSources, groupSubjectsBySource } from './contentSources';
 import type { AnswerFeedback, Attempt, PendingAttempt, Profile, Progress, Question } from './types';
 
@@ -725,7 +726,7 @@ function questionCountLabel(shown: number, total: number): string {
 
 function bankReviewCard(question: Question, number: number): string {
   const state = progress.find((item) => item.questionId === question.id);
-  return `<article class="card review-card" data-topics="${escapeHtml(JSON.stringify(question.topics))}">
+  return `<article class="card review-card" data-id="${escapeHtml(question.id)}" data-topics="${escapeHtml(JSON.stringify(question.topics))}">
     <div class="review-header"><span>Question ${number} · ${question.topics.map(escapeHtml).join(', ')}</span>
       <button type="button" class="bookmark" data-id="${escapeHtml(question.id)}" aria-label="${state?.bookmarked ? 'Remove bookmark' : 'Bookmark question'}">${state?.bookmarked ? '★ Saved' : '☆ Bookmark'}</button></div>
     <div class="review-stem prose">${markdown(question.stem)}</div>
@@ -733,6 +734,45 @@ function bankReviewCard(question: Question, number: number): string {
       <strong>${escapeHtml(choice.id)}.</strong> ${escapeHtml(choice.text)}
       ${question.correctChoiceIds.includes(choice.id) ? '<small>Correct answer</small>' : ''}</li>`).join('')}</ul>
     ${question.explanation.trim() ? `<div class="explanation"><strong>Explanation</strong><div class="prose">${markdown(question.explanation)}</div></div>` : ''}</article>`;
+}
+
+const collapsedTopicRows = 8;
+const topicRatingLabels: Record<TopicRating, string> = {
+  strong: 'Strong',
+  'getting-there': 'Getting there',
+  'needs-work': 'Needs work',
+  unrated: 'Too few answers',
+};
+const topicOutcomes = [
+  { key: 'neverMissed', className: 'never-missed', label: 'Never missed' },
+  { key: 'corrected', className: 'corrected', label: 'Missed, then corrected' },
+  { key: 'stillWrong', className: 'still-wrong', label: 'Still wrong' },
+  { key: 'untried', className: 'untried', label: 'Not tried' },
+] as const;
+
+function topicRow(item: TopicSummary, index: number): string {
+  const segments = topicOutcomes.filter(({ key }) => item[key] > 0)
+    .map(({ key, className, label }) => ({ className, count: item[key], text: `${item[key]} ${label.toLowerCase()}` }));
+  return `<tr data-topic="${escapeHtml(item.topic)}" ${index >= collapsedTopicRows ? 'hidden' : ''}>
+    <th scope="row"><button type="button" class="topic-name" aria-pressed="false">${escapeHtml(item.topic)}</button></th>
+    <td class="topic-bar-cell"><div class="topic-bar" role="img" aria-label="${segments.map(({ text }) => text).join('; ')}">${segments.map(({ className, count, text }) =>
+      `<span class="${className}" style="flex-grow:${count}" title="${text}"></span>`).join('')}</div></td>
+    <td class="topic-score">${item.score === null ? '–' : `${item.score}%`}</td>
+    <td class="topic-rating-cell"><span class="topic-rating ${item.rating}">${topicRatingLabels[item.rating]}</span></td></tr>`;
+}
+
+function topicReport(summaries: TopicSummary[]): string {
+  const started = summaries.some((item) => item.neverMissed + item.corrected + item.stillWrong > 0);
+  if (!started) {
+    return `<section class="card topic-report"><h2>Topics</h2>
+      <p class="hint">Ratings for each topic appear here after the first test.</p></section>`;
+  }
+  return `<section class="card topic-report" aria-labelledby="topic-report-title"><h2 id="topic-report-title">Topics, weakest first</h2>
+    <p class="hint">Select a topic to see only its questions.</p>
+    <div class="topic-key">${topicOutcomes.map(({ className, label }) => `<span><i class="${className}" aria-hidden="true"></i>${label}</span>`).join('')}</div>
+    <table class="topic-table"><thead><tr><th scope="col">Topic</th><th scope="col">Questions</th><th scope="col" class="topic-score">Never missed</th><th scope="col">Rating</th></tr></thead>
+      <tbody>${summaries.map(topicRow).join('')}</tbody></table>
+    ${summaries.length > collapsedTopicRows ? `<button type="button" id="topic-toggle" class="text-button" aria-expanded="false">Show all ${summaries.length} topics</button>` : ''}</section>`;
 }
 
 function renderReview(): void {
@@ -746,29 +786,74 @@ function renderReview(): void {
   document.title = 'Review questions · Quiz';
   const bank = questions.filter((question) => question.subject === subject && question.sourceId === sourceId);
   const topics = [...new Set(bank.flatMap((question) => question.topics))].sort((a, b) => a.localeCompare(b));
+  const wrongIds = new Set(eligibleQuestions(questions, progress, subject, sourceId, [], 'ever-missed').map((question) => question.id));
   app.innerHTML = `${pendingBanner()}<a class="back-link" href="${path('/setup/', { subject, sourceId })}">← Back</a>
     <div class="page-heading"><div><div class="eyebrow">QUESTION REVIEW</div><h1>${escapeHtml(subject)}</h1>
       <p>${escapeHtml(contentSources[sourceId])} · <span id="review-count" aria-live="polite">${questionCountLabel(bank.length, bank.length)}</span></p></div>
+      <div class="review-filters"><label class="review-filter">Show<select id="answer-filter">
+        <option value="all">All questions (${bank.length})</option><option value="wrong">Wrong questions only (${wrongIds.size})</option>
+      </select></label>
       <label class="review-filter">Topic<select id="topic-filter">
         <option value="">All topics</option>${topics.map((topic) => `<option value="${escapeHtml(topic)}">${escapeHtml(topic)}</option>`).join('')}
-      </select></label></div>
-    <div class="review-list">${bank.map((question, index) => bankReviewCard(question, index + 1)).join('')}</div>`;
+      </select></label></div></div>
+    ${topicReport(topicSummaries(questions, progress, subject, sourceId))}
+    <div id="topic-shown" class="topic-shown" hidden><span>Topic: <strong></strong></span>
+      <button type="button" class="text-button">Clear topic</button></div>
+    <div class="review-list">${bank.map((question, index) => bankReviewCard(question, index + 1)).join('')}</div>
+    <div id="review-empty" class="empty" hidden></div>`;
   wireRetry();
   wireBookmarks();
-  const filter = app.querySelector<HTMLSelectElement>('#topic-filter');
-  const count = app.querySelector<HTMLElement>('#review-count');
+  const answerFilter = app.querySelector<HTMLSelectElement>('#answer-filter')!;
+  const topicFilter = app.querySelector<HTMLSelectElement>('#topic-filter')!;
+  const count = app.querySelector<HTMLElement>('#review-count')!;
+  const empty = app.querySelector<HTMLElement>('#review-empty')!;
+  const topicShown = app.querySelector<HTMLElement>('#topic-shown')!;
+  const topicRows = [...app.querySelectorAll<HTMLTableRowElement>('.topic-table tbody tr')];
   const cards = [...app.querySelectorAll<HTMLElement>('.review-card')];
-  filter?.addEventListener('change', () => {
-    const topic = filter.value;
+  const applyFilters = () => {
+    const topic = topicFilter.value;
+    const wrongOnly = answerFilter.value === 'wrong';
     let shown = 0;
     for (const card of cards) {
       const cardTopics = JSON.parse(card.dataset.topics || '[]') as string[];
-      const match = !topic || cardTopics.includes(topic);
+      const match = (!topic || cardTopics.includes(topic)) && (!wrongOnly || wrongIds.has(card.dataset.id!));
       card.hidden = !match;
       if (match) shown++;
     }
-    if (count) count.textContent = questionCountLabel(shown, bank.length);
+    count.textContent = questionCountLabel(shown, bank.length);
+    empty.hidden = shown > 0;
+    empty.textContent = topic ? 'No wrong questions in this topic.' : 'No wrong questions yet.';
+    topicShown.hidden = !topic;
+    topicShown.querySelector('strong')!.textContent = topic;
+    for (const row of topicRows) {
+      const selected = !!topic && row.dataset.topic === topic;
+      row.classList.toggle('selected', selected);
+      row.querySelector('button')!.setAttribute('aria-pressed', String(selected));
+    }
+  };
+  app.querySelector('.topic-table tbody')?.addEventListener('click', (event) => {
+    const row = (event.target as Element).closest<HTMLTableRowElement>('tr');
+    if (!row) return;
+    const selecting = topicFilter.value !== row.dataset.topic;
+    topicFilter.value = selecting ? row.dataset.topic! : '';
+    applyFilters();
+    if (selecting) topicShown.scrollIntoView({ block: 'start' });
   });
+  topicShown.querySelector('button')!.addEventListener('click', () => {
+    topicFilter.value = '';
+    applyFilters();
+    topicFilter.focus({ preventScroll: true });
+  });
+  app.querySelector<HTMLButtonElement>('#topic-toggle')?.addEventListener('click', (event) => {
+    const toggle = event.currentTarget as HTMLButtonElement;
+    const expanding = toggle.getAttribute('aria-expanded') !== 'true';
+    topicRows.forEach((row, index) => { row.hidden = !expanding && index >= collapsedTopicRows; });
+    toggle.setAttribute('aria-expanded', String(expanding));
+    toggle.textContent = expanding ? `Show weakest ${collapsedTopicRows}` : `Show all ${topicRows.length} topics`;
+  });
+  answerFilter.addEventListener('change', applyFilters);
+  topicFilter.addEventListener('change', applyFilters);
+  applyFilters();
 }
 
 function reviewCard(question: Question, number: number, selectedIds: string[], correct: boolean): string {

@@ -73,10 +73,13 @@ The ChatGPT category also includes 120 Art questions across 11 topics. To regene
 
 Music questions use the same fenced-YAML format. Regenerate them with `pnpm import:music "C:\path\to\Music_questions.md"`; the validated files are written to `src/content/questions/chatgpt/music/`.
 
+The Claude category has 40 Computing questions on explaining and fixing algorithms, in `src/content/questions/claude/computing/`. They are plain Markdown files with no importer, so edit them directly. Their diagrams are in `public/questions/claude/computing/`.
+
 ## Behaviour and limits
 
 - A test's elapsed time runs from starting to submitting, including time spent in a background tab. An unfinished test is discarded on refresh or close.
 - Submitted answers wait in the current browser session until Firestore saves them. Use **Retry saving** if a connection error occurs.
 - Historical reviews save a copy of each question, choices, answer, and explanation at submission time. Do not delete static images used by historical questions.
 - “Still missed” uses the latest completed answer per question; “Ever missed” includes questions answered incorrectly at least once.
+- Topic ratings on the review page use the percentage of answered questions never missed: 80% or more is “Strong”, 50–79% is “Getting there”, and lower is “Needs work”. A topic needs at least 5 answered questions to be rated.
 - This app trusts the signed-in browser for scoring. The public static question bank and client-side scoring are unsuitable for a secure exam.

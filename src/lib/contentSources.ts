@@ -3,6 +3,7 @@ import type { Question } from './types';
 export const contentSources: Record<string, string> = {
   bbcbitesize: 'BBC Bitesize',
   chatgpt: 'ChatGPT',
+  claude: 'Claude',
   'oak-national-academy': 'Oak National Academy',
 };
 

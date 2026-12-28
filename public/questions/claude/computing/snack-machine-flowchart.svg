@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" role="img">
+  <title>Snack machine algorithm</title>
+  <desc>Choose a snack. Is it in stock? No: show "Sold out". Yes: insert coins. Has enough been paid? Yes: show "Not enough money". No: give the snack.</desc>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+  <rect width="720" height="440" fill="#f8fafc"/>
+  <rect x="20" y="45" width="170" height="70" rx="8" fill="#ffffff" stroke="#157a50" stroke-width="3"/>
+  <text x="105" y="75.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#1e293b">Choose</text>
+  <text x="105" y="99.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#1e293b">a snack</text>
+  <polygon points="350,20 455,80 350,140 245,80" fill="#fff8e6" stroke="#157a50" stroke-width="3"/>
+  <text x="350" y="75.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#1e293b">Is it in</text>
+  <text x="350" y="98.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#1e293b">stock?</text>
+  <rect x="515" y="45" width="170" height="70" rx="8" fill="#ffffff" stroke="#157a50" stroke-width="3"/>
+  <text x="600" y="75.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#1e293b">Insert</text>
+  <text x="600" y="99.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#1e293b">coins</text>
+  <polygon points="600,170 705,235 600,300 495,235" fill="#fff8e6" stroke="#157a50" stroke-width="3"/>
+  <text x="600" y="230.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#1e293b">Has enough</text>
+  <text x="600" y="253.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#1e293b">been paid?</text>
+  <rect x="260" y="175" width="180" height="50" rx="25" fill="#e3f1e6" stroke="#157a50" stroke-width="3"/>
+  <text x="350" y="207.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#1e293b">Show “Sold out”</text>
+  <rect x="230" y="265" width="200" height="70" rx="35" fill="#e3f1e6" stroke="#157a50" stroke-width="3"/>
+  <text x="330" y="295.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#1e293b">Show “Not</text>
+  <text x="330" y="319.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#1e293b">enough money”</text>
+  <rect x="500" y="362" width="200" height="56" rx="28" fill="#e3f1e6" stroke="#157a50" stroke-width="3"/>
+  <text x="600" y="397.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#1e293b">Give the snack</text>
+  <polyline points="190,80 243,80" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#head)"/>
+  <polyline points="455,80 513,80" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#head)"/>
+  <text x="482" y="66" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#9d174d">Yes</text>
+  <polyline points="350,140 350,173" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#head)"/>
+  <text x="376" y="163" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#9d174d">No</text>
+  <polyline points="600,115 600,168" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#head)"/>
+  <polyline points="600,300 600,360" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#head)"/>
+  <text x="626" y="336" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#9d174d">No</text>
+  <polyline points="495,235 470,235 470,300 432,300" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#head)"/>
+  <text x="496" y="212" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#9d174d">Yes</text>
+</svg>

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bankCoverage, eligibleQuestions, formatDuration, gradeItems, isCorrect, selectQuestions } from '../src/lib/quiz.ts';
+import { bankCoverage, eligibleQuestions, formatDuration, gradeItems, isCorrect, selectQuestions, topicSummaries } from '../src/lib/quiz.ts';
 import { groupSubjectsBySource, sourceIdFromEntryId } from '../src/lib/contentSources.ts';
 
 const questions = [
@@ -70,6 +70,7 @@ test('subjects are grouped under every source that provides them', () => {
 test('question paths require a registered source and subject folder', () => {
   assert.equal(sourceIdFromEntryId('bbcbitesize/science/001'), 'bbcbitesize');
   assert.equal(sourceIdFromEntryId('chatgpt/pe/001'), 'chatgpt');
+  assert.equal(sourceIdFromEntryId('claude/computing/001'), 'claude');
   assert.equal(sourceIdFromEntryId('oak-national-academy/maths/001'), 'oak-national-academy');
   assert.throws(() => sourceIdFromEntryId('pe/001'), /known source\/subject folder/);
   assert.throws(() => sourceIdFromEntryId('unknown/pe/001'), /known source\/subject folder/);
@@ -99,4 +100,38 @@ test('bank coverage counts taken and ever-incorrect questions for a quiz', () =>
   assert.deepEqual(bankCoverage(questions, progress, 'Maths', 'chatgpt'), { taken: 2, incorrect: 2, total: 2 });
   assert.deepEqual(bankCoverage(questions, progress, 'Maths', 'oak-national-academy'), { taken: 0, incorrect: 0, total: 1 });
   assert.deepEqual(bankCoverage(questions, [], 'Science', 'chatgpt'), { taken: 0, incorrect: 0, total: 1 });
+});
+
+test('topic summaries split outcomes and list the weakest rated topic first', () => {
+  const bank = [];
+  const progress = [];
+  // Each letter is one question: n = never missed, c = corrected, w = still wrong, u = not tried.
+  const add = (topic, outcomes, extra = {}) => [...outcomes].forEach((outcome, index) => {
+    const id = `${topic}-${extra.sourceId ?? ''}${index}`;
+    bank.push({ ...questions[0], id, topics: [topic], ...extra });
+    if (outcome !== 'u') progress.push({
+      questionId: id, subject: 'Maths', topics: [topic], latestAt: 1,
+      latestCorrect: outcome !== 'w', ...(outcome === 'n' ? {} : { everWrong: true }),
+    });
+  });
+  add('Strong', 'nnnnc');
+  add('Middle', 'nnncwu');
+  add('Weak, corrected', 'ncccc');
+  add('Weak, still wrong', 'nwwww');
+  add('Few', 'wwwwu');
+  add('Untried', 'uu');
+  add('Weak, corrected', 'wwwww', { sourceId: 'oak-national-academy' });
+  progress.push({ questionId: 'Untried-0', subject: 'Maths', topics: ['Untried'], bookmarked: true });
+  const summaries = topicSummaries(bank, progress, 'Maths', 'chatgpt');
+  assert.deepEqual(summaries.map(({ topic, score, rating }) => [topic, score, rating]), [
+    ['Weak, still wrong', 20, 'needs-work'],
+    ['Weak, corrected', 20, 'needs-work'],
+    ['Middle', 60, 'getting-there'],
+    ['Strong', 80, 'strong'],
+    ['Few', null, 'unrated'],
+    ['Untried', null, 'unrated'],
+  ]);
+  assert.deepEqual(summaries[2], {
+    topic: 'Middle', neverMissed: 3, corrected: 1, stillWrong: 1, untried: 1, score: 60, rating: 'getting-there',
+  });
 });

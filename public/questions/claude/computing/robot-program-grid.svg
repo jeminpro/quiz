@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360" role="img">
+  <title>Robot maze with a star</title>
+  <desc>A 5 by 5 grid. The robot starts in the bottom left square, facing up. The star is in the bottom right square. Five squares are walls.</desc>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+  <rect width="360" height="360" fill="#f8fafc"/>
+  <rect x="10" y="282" width="68" height="68" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="78" y="282" width="68" height="68" fill="#475569" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="146" y="282" width="68" height="68" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="214" y="282" width="68" height="68" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="282" y="282" width="68" height="68" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="10" y="214" width="68" height="68" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="78" y="214" width="68" height="68" fill="#475569" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="146" y="214" width="68" height="68" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="214" y="214" width="68" height="68" fill="#475569" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="282" y="214" width="68" height="68" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="10" y="146" width="68" height="68" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="78" y="146" width="68" height="68" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="146" y="146" width="68" height="68" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="214" y="146" width="68" height="68" fill="#475569" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="282" y="146" width="68" height="68" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="10" y="78" width="68" height="68" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="78" y="78" width="68" height="68" fill="#475569" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="146" y="78" width="68" height="68" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="214" y="78" width="68" height="68" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="282" y="78" width="68" height="68" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="10" y="10" width="68" height="68" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="78" y="10" width="68" height="68" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="146" y="10" width="68" height="68" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="214" y="10" width="68" height="68" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="282" y="10" width="68" height="68" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="44,292 64,336 44,325 24,336" fill="#157a50"/>
+  <polygon points="316.0,292.0 322.5,309.1 340.7,310.0 326.5,321.4 331.3,339.0 316.0,329.0 300.7,339.0 305.5,321.4 291.3,310.0 309.5,309.1" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+</svg>
