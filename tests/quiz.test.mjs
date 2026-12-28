@@ -89,14 +89,14 @@ test('elapsed time display rounds down to seconds', () => {
   assert.equal(formatDuration(61099), '1m 01s');
 });
 
-test('bank coverage counts taken and currently incorrect questions for a quiz', () => {
+test('bank coverage counts taken and ever-incorrect questions for a quiz', () => {
   const progress = [
     { questionId: 'one', subject: 'Maths', topics: ['Fractions'], latestCorrect: true, everWrong: true, latestAt: 1 },
     { questionId: 'two', subject: 'Maths', topics: ['Fractions', 'Geometry'], latestCorrect: false, everWrong: true, latestAt: 2 },
     { questionId: 'three', subject: 'Science', topics: ['Plants'], latestCorrect: false, everWrong: true, latestAt: 3 },
     { questionId: 'missing', subject: 'Maths', topics: ['Fractions'], bookmarked: true },
   ];
-  assert.deepEqual(bankCoverage(questions, progress, 'Maths', 'chatgpt'), { taken: 2, incorrect: 1, total: 2 });
+  assert.deepEqual(bankCoverage(questions, progress, 'Maths', 'chatgpt'), { taken: 2, incorrect: 2, total: 2 });
   assert.deepEqual(bankCoverage(questions, progress, 'Maths', 'oak-national-academy'), { taken: 0, incorrect: 0, total: 1 });
   assert.deepEqual(bankCoverage(questions, [], 'Science', 'chatgpt'), { taken: 0, incorrect: 0, total: 1 });
 });

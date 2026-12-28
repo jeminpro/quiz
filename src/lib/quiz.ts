@@ -39,7 +39,7 @@ export function bankCoverage(
     const state = progressById.get(question.id);
     if (state?.latestAt == null) continue;
     taken++;
-    if (state.latestCorrect === false) incorrect++;
+    if (state.everWrong === true) incorrect++;
   }
   return { taken, incorrect, total: bank.length };
 }
